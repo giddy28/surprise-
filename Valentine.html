@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Caro, Be My Valentine</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff4d6d, #ff8fa3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+      color: white;
+    }
+
+    .card {
+      background: rgba(0,0,0,0.25);
+      padding: 40px;
+      border-radius: 20px;
+      max-width: 420px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 18px;
+    }
+
+    button {
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      margin: 10px;
+      cursor: pointer;
+    }
+
+    #yesBtn {
+      background: #00c853;
+      color: white;
+    }
+
+    #noBtn {
+      background: #d50000;
+      color: white;
+      position: relative;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .heart {
+      position: fixed;
+      top: -10px;
+      font-size: 24px;
+      animation: fall linear forwards;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/02/23/audio_d1718a0c0f.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <h1>Caro ❤️</h1>
+  <p>You make my days better.</p>
+  <p>I love your smile and your energy.</p>
+  <p>Be my Valentine?</p>
+
+  <button id="yesBtn" onclick="sayYes()">Yes</button>
+  <button id="noBtn" onmouseover="moveNo()">No</button>
+
+  <div id="result"></div>
+</div>
+
+<script>
+function sayYes() {
+  document.getElementById("result").innerHTML = "Best answer ever. I love you ❤️";
+}
+
+function moveNo() {
+  const btn = document.getElementById("noBtn");
+  const x = Math.floor(Math.random() * 220) - 110;
+  const y = Math.floor(Math.random() * 220) - 110;
+  btn.style.transform = "translate(" + x + "px," + y + "px)";
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (3 + Math.random() * 4) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(function() {
+    heart.remove();
+  }, 7000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
